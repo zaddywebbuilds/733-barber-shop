@@ -63,8 +63,8 @@ export default function ManifestoSection() {
                 key={t}
                 className="chip font-label tracking-wider text-xs"
                 style={{
-                  borderColor: i % 2 === 0 ? "rgba(247,37,133,0.25)" : "rgba(76,201,240,0.25)",
-                  background: i % 2 === 0 ? "rgba(247,37,133,0.08)" : "rgba(76,201,240,0.07)",
+                  borderColor: i % 2 === 0 ? "rgba(233,30,140,0.25)" : "rgba(192,68,160,0.22)",
+                  background: i % 2 === 0 ? "rgba(233,30,140,0.07)" : "rgba(192,68,160,0.06)",
                 }}
               >
                 {t}
@@ -98,10 +98,10 @@ export default function ManifestoSection() {
                   style={{
                     background:
                       i === 0
-                        ? "linear-gradient(180deg,transparent 45%,rgba(247,37,133,0.10) 72%,rgba(8,9,18,0.90) 100%)"
+                        ? "linear-gradient(180deg,transparent 45%,rgba(233,30,140,0.12) 72%,rgba(0,0,0,0.88) 100%)"
                         : i === 1
-                        ? "linear-gradient(180deg,transparent 45%,rgba(114,9,183,0.10) 72%,rgba(8,9,18,0.90) 100%)"
-                        : "linear-gradient(180deg,transparent 45%,rgba(76,201,240,0.10) 72%,rgba(8,9,18,0.90) 100%)",
+                        ? "linear-gradient(180deg,transparent 45%,rgba(192,68,160,0.12) 72%,rgba(0,0,0,0.88) 100%)"
+                        : "linear-gradient(180deg,transparent 45%,rgba(233,30,140,0.10) 72%,rgba(0,0,0,0.88) 100%)",
                   }}
                 >
                   <div>

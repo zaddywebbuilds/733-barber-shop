@@ -61,12 +61,12 @@ export default function ServicesSection() {
                         className="font-editorial shrink-0 ml-3"
                         style={{
                           fontSize: "clamp(1.4rem,2.2vw,1.7rem)",
-                          background: "linear-gradient(135deg,#F72585,#7209B7,#4CC9F0)",
+                          background: "linear-gradient(135deg,#E91E8C,#C044A0,#FF6BB8)",
                           WebkitBackgroundClip: "text",
                           WebkitTextFillColor: "transparent",
                           backgroundClip: "text",
                           textShadow: "none",
-                          filter: "drop-shadow(0 0 12px rgba(247,37,133,0.5))",
+                          filter: "drop-shadow(0 0 12px rgba(233,30,140,0.5))",
                         }}
                       >
                         {service.price}€
