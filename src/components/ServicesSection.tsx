@@ -20,8 +20,8 @@ export default function ServicesSection() {
             Coupe homme &amp; barbe à Six-Fours
           </h2>
           <p className="mt-4" style={{ color: "var(--sand-soft)" }}>
-            Du dégradé au contour de barbe — chaque prestation est adaptée à vos cheveux, à votre
-            visage et à votre style.
+            Du dégradé au contour de barbe — chaque prestation est adaptée à vos cheveux,
+            à votre visage et à votre style.
           </p>
         </motion.div>
 
@@ -29,55 +29,74 @@ export default function ServicesSection() {
           {services.map((service, i) => (
             <motion.article
               key={service.id}
-              className="card flex flex-col group"
+              className="svc-card group"
               initial={{ opacity: 0, y: 34 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: (i % 3) * 0.09 }}
               aria-labelledby={`svc-${service.id}`}
             >
-              {/* Emoji header */}
-              <div
-                className="px-6 pt-7 pb-5 flex items-start justify-between"
-                style={{ borderBottom: "1px solid var(--border)" }}
-              >
-                <div>
-                  <p className="text-3xl mb-3" aria-hidden="true">{service.emoji}</p>
-                  <h3
-                    id={`svc-${service.id}`}
-                    className="font-editorial text-[var(--sand)]"
-                    style={{ fontSize: "clamp(1.3rem,2vw,1.55rem)" }}
-                  >
-                    {service.name}
-                  </h3>
+              {/* Image header */}
+              <div className="svc-img-wrap">
+                <img
+                  src={service.image}
+                  alt={service.name}
+                  loading={i < 3 ? "eager" : "lazy"}
+                  decoding="async"
+                  width="640"
+                  height="480"
+                />
+                <div className="svc-img-overlay" aria-hidden="true" />
+                <div className="svc-img-label">
+                  <div className="flex items-end justify-between">
+                    <h3
+                      id={`svc-${service.id}`}
+                      className="font-editorial text-[var(--sand)] leading-tight"
+                      style={{ fontSize: "clamp(1.2rem,2vw,1.5rem)", textShadow: "0 2px 12px rgba(0,0,0,0.9)" }}
+                    >
+                      {service.name}
+                    </h3>
+                    {service.price !== null && (
+                      <span
+                        className="font-editorial shrink-0 ml-3"
+                        style={{
+                          fontSize: "clamp(1.4rem,2.2vw,1.7rem)",
+                          background: "linear-gradient(135deg,#F72585,#7209B7,#4CC9F0)",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
+                          backgroundClip: "text",
+                          textShadow: "none",
+                          filter: "drop-shadow(0 0 12px rgba(247,37,133,0.5))",
+                        }}
+                      >
+                        {service.price}€
+                      </span>
+                    )}
+                  </div>
                 </div>
-                {service.price !== null && (
-                  <span
-                    className="font-editorial shrink-0 ml-4 grad-gold"
-                    style={{ fontSize: "clamp(1.4rem,2.2vw,1.7rem)" }}
-                  >
-                    {service.price}€
-                  </span>
-                )}
               </div>
 
-              <div className="p-6 flex-1 flex flex-col">
+              {/* Card body */}
+              <div className="p-5 flex-1 flex flex-col">
                 <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--sand-soft)" }}>
                   {service.shortDescription}
                 </p>
 
-                <div className="mt-5 pt-4 flex items-center justify-between gap-3" style={{ borderTop: "1px solid var(--border)" }}>
+                <div
+                  className="mt-4 pt-3 flex items-center justify-between gap-3"
+                  style={{ borderTop: "1px solid var(--border)" }}
+                >
                   <Link
                     to="/prestations"
-                    className="font-body text-sm font-semibold transition-colors"
-                    style={{ color: "var(--gold-deep)" }}
+                    className="font-body text-sm font-semibold transition-colors hover:opacity-80"
+                    style={{ color: "var(--copper)" }}
                   >
                     En savoir plus →
                   </Link>
                   <Link
                     to="/rendez-vous"
-                    className="font-label tracking-wider text-xs font-bold px-4 py-2 rounded-full transition-all hover:-translate-y-0.5"
-                    style={{ background: "var(--gold)", color: "var(--void)" }}
+                    className="btn btn-gold"
+                    style={{ padding: "0.45rem 1.1rem", minHeight: "36px", fontSize: "0.8rem" }}
                   >
                     Réserver
                   </Link>

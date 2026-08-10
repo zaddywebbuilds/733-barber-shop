@@ -23,7 +23,10 @@ export default function Loader({ onComplete }: LoaderProps) {
           className="fixed inset-0 z-[300] grid place-items-center"
           style={{
             background:
-              "radial-gradient(ellipse 60% 50% at 50% 30%, rgba(200,169,110,0.12) 0%, transparent 65%), linear-gradient(170deg,#14141C 0%,#0E0E16 50%,#0A0A0E 100%)",
+              "radial-gradient(ellipse 65% 55% at 30% 30%, rgba(247,37,133,0.18) 0%, transparent 55%), " +
+              "radial-gradient(ellipse 55% 50% at 75% 70%, rgba(76,201,240,0.12) 0%, transparent 55%), " +
+              "radial-gradient(ellipse 40% 40% at 55% 45%, rgba(114,9,183,0.10) 0%, transparent 52%), " +
+              "linear-gradient(170deg, #0D0E20 0%, #080912 100%)",
           }}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -31,9 +34,9 @@ export default function Loader({ onComplete }: LoaderProps) {
         >
           <div className="text-center px-6">
             <motion.p
-              className="font-editorial text-[var(--sand)]"
+              className="font-editorial grad-gold"
               style={{
-                fontSize: "clamp(2.2rem,5vw,3.4rem)",
+                fontSize: "clamp(2.4rem,5.5vw,3.8rem)",
                 letterSpacing: "0.04em",
                 fontWeight: 600,
                 lineHeight: 1,
@@ -42,12 +45,16 @@ export default function Loader({ onComplete }: LoaderProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              <span className="grad-gold">733</span>
+              733
             </motion.p>
 
             <motion.p
-              className="font-label text-[var(--sand-soft)] mt-1"
-              style={{ fontSize: "clamp(0.65rem,1.4vw,0.85rem)", letterSpacing: "0.38em" }}
+              className="font-label mt-1"
+              style={{
+                fontSize: "clamp(0.65rem,1.4vw,0.85rem)",
+                letterSpacing: "0.38em",
+                color: "var(--sand-soft)",
+              }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.3 }}
@@ -56,18 +63,21 @@ export default function Loader({ onComplete }: LoaderProps) {
             </motion.p>
 
             <motion.div
-              className="mx-auto mt-5 h-[1px] rounded-full"
-              style={{ background: "linear-gradient(90deg,transparent,var(--gold),transparent)" }}
+              className="mx-auto mt-5 h-[1.5px] rounded-full"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent, var(--gold), var(--purple), var(--copper), transparent)",
+              }}
               initial={{ width: 0, opacity: 0 }}
-              animate={{ width: 160, opacity: 1 }}
+              animate={{ width: 180, opacity: 1 }}
               transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
             />
 
             <motion.p
-              className="mt-4 font-body text-[var(--gold)]"
-              style={{ fontSize: "0.6rem", letterSpacing: "0.3em" }}
+              className="mt-4 font-body"
+              style={{ fontSize: "0.6rem", letterSpacing: "0.3em", color: "var(--gold)" }}
               initial={{ opacity: 0 }}
-              animate={{ opacity: 0.7 }}
+              animate={{ opacity: 0.75 }}
               transition={{ duration: 0.5, delay: 0.6 }}
             >
               SIX-FOURS-LES-PLAGES · VAR

@@ -22,16 +22,33 @@ export default function Hero() {
   return (
     <section aria-label="Accueil — 733 Barber Shop Six-Fours-les-Plages">
       <div className="hero-shell hero-stage">
-        {/* Gold pillars */}
+        {/* Pink-to-cyan light pillars */}
         <div className="hero-pillars" aria-hidden="true">
           {[18, 32, 50, 68, 82].map((l) => (
             <span key={l} style={{ left: `${l}%` }} />
           ))}
         </div>
 
-        {/* Radial ring */}
+        {/* Aurora orbs — floating behind the ring */}
+        <div
+          className="aurora-orb aurora-orb-pink"
+          style={{ width: "46%", aspectRatio: "1", top: "2%", left: "-8%" }}
+          aria-hidden="true"
+        />
+        <div
+          className="aurora-orb aurora-orb-blue"
+          style={{ width: "50%", aspectRatio: "1", bottom: "-4%", right: "-10%" }}
+          aria-hidden="true"
+        />
+        <div
+          className="aurora-orb aurora-orb-purple"
+          style={{ width: "34%", aspectRatio: "1", top: "38%", left: "38%" }}
+          aria-hidden="true"
+        />
+
+        {/* Radial petal ring */}
         <motion.div
-          className="fan relative z-0 flex-shrink-0"
+          className="fan relative z-10 flex-shrink-0"
           style={{
             width:  "min(88vw, 88svh, 560px)",
             height: "min(88vw, 88svh, 560px)",
@@ -40,7 +57,7 @@ export default function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
         >
-          {/* Aura glow */}
+          {/* Pink aura glow behind ring */}
           <div
             className="aura"
             style={{ width: "68%", aspectRatio: "1", top: "16%", left: "16%" }}

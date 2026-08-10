@@ -1,3 +1,6 @@
+const b = import.meta.env.BASE_URL;
+const svcImg = (name: string) => `${b}services/${name}.jpg`;
+
 export interface Service {
   id: string;
   name: string;
@@ -7,6 +10,7 @@ export interface Service {
   priceFrom: number | null;
   verified: boolean;
   featured: boolean;
+  image: string;
 }
 
 export const servicesData: Service[] = [
@@ -19,6 +23,7 @@ export const servicesData: Service[] = [
     priceFrom: null,
     verified: true,
     featured: true,
+    image: svcImg("coupe-homme"),
   },
   {
     id: "degrade",
@@ -29,6 +34,7 @@ export const servicesData: Service[] = [
     priceFrom: null,
     verified: true,
     featured: true,
+    image: svcImg("degrade"),
   },
   {
     id: "taper",
@@ -39,6 +45,7 @@ export const servicesData: Service[] = [
     priceFrom: null,
     verified: true,
     featured: false,
+    image: svcImg("taper"),
   },
   {
     id: "coupe-barbe",
@@ -49,6 +56,7 @@ export const servicesData: Service[] = [
     priceFrom: null,
     verified: true,
     featured: true,
+    image: svcImg("coupe-barbe"),
   },
   {
     id: "taille-barbe",
@@ -59,6 +67,7 @@ export const servicesData: Service[] = [
     priceFrom: null,
     verified: true,
     featured: false,
+    image: svcImg("barbe"),
   },
   {
     id: "contours",
@@ -69,8 +78,9 @@ export const servicesData: Service[] = [
     priceFrom: null,
     verified: true,
     featured: false,
+    image: svcImg("contours"),
   },
 ];
 
 export const verifiedServices = servicesData.filter((s) => s.verified);
-export const featuredServices = servicesData.filter((s) => s.verified && s.featured);
+export const featuredServices  = servicesData.filter((s) => s.verified && s.featured);

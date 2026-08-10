@@ -22,6 +22,15 @@ const panels = [
   },
 ];
 
+const marqueeItems = [
+  "✂ COUPE",
+  "⚡ DÉGRADÉ",
+  "📐 TAPER",
+  "💈 COUPE + BARBE",
+  "🪒 BARBE",
+  "✨ CONTOURS",
+];
+
 export default function ManifestoSection() {
   return (
     <section className="py-14 md:py-20" aria-labelledby="manifesto-heading">
@@ -49,8 +58,17 @@ export default function ManifestoSection() {
           </p>
 
           <div className="mt-7 flex flex-wrap gap-2 justify-center">
-            {["Dégradé", "Taper", "Contours", "Barbe", "Nuque", "Finition"].map((t) => (
-              <span key={t} className="chip font-label tracking-wider text-xs">{t}</span>
+            {["Dégradé", "Taper", "Contours", "Barbe", "Nuque", "Finition"].map((t, i) => (
+              <span
+                key={t}
+                className="chip font-label tracking-wider text-xs"
+                style={{
+                  borderColor: i % 2 === 0 ? "rgba(247,37,133,0.25)" : "rgba(76,201,240,0.25)",
+                  background: i % 2 === 0 ? "rgba(247,37,133,0.08)" : "rgba(76,201,240,0.07)",
+                }}
+              >
+                {t}
+              </span>
             ))}
           </div>
         </motion.div>
@@ -78,13 +96,16 @@ export default function ManifestoSection() {
                 <div
                   className="absolute inset-0 flex items-end p-5"
                   style={{
-                    background: "linear-gradient(180deg,transparent 45%,rgba(10,10,14,0.88) 100%)",
+                    background:
+                      i === 0
+                        ? "linear-gradient(180deg,transparent 45%,rgba(247,37,133,0.10) 72%,rgba(8,9,18,0.90) 100%)"
+                        : i === 1
+                        ? "linear-gradient(180deg,transparent 45%,rgba(114,9,183,0.10) 72%,rgba(8,9,18,0.90) 100%)"
+                        : "linear-gradient(180deg,transparent 45%,rgba(76,201,240,0.10) 72%,rgba(8,9,18,0.90) 100%)",
                   }}
                 >
                   <div>
-                    <p
-                      className="font-editorial text-[var(--sand)] text-xl leading-tight mb-1"
-                    >
+                    <p className="font-editorial text-[var(--sand)] text-xl leading-tight mb-1">
                       {panel.title}
                     </p>
                     <p className="font-body text-xs leading-relaxed" style={{ color: "var(--sand-soft)" }}>
@@ -95,6 +116,39 @@ export default function ManifestoSection() {
               </div>
             </motion.article>
           ))}
+        </div>
+      </div>
+
+      {/* ── Scrolling marquee strip ── */}
+      <div className="mt-14 marquee-outer" aria-hidden="true">
+        <div className="marquee-track">
+          {[...Array(2)].map((_, gi) =>
+            marqueeItems.map((item, i) => (
+              <span
+                key={`${gi}-${i}`}
+                className="font-editorial shrink-0 inline-flex items-center"
+                style={{
+                  fontSize: "clamp(1.5rem,3vw,2.4rem)",
+                  color: i % 2 === 0 ? "var(--gold)" : "var(--copper)",
+                  opacity: 0.55,
+                  padding: "0 1.8rem",
+                }}
+              >
+                {item}
+                <span
+                  style={{
+                    display: "inline-block",
+                    marginLeft: "1.8rem",
+                    color: "var(--sand-faint)",
+                    opacity: 0.4,
+                    fontSize: "0.8em",
+                  }}
+                >
+                  ·
+                </span>
+              </span>
+            ))
+          )}
         </div>
       </div>
     </section>

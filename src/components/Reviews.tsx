@@ -3,13 +3,14 @@ import { Star, ArrowUpRight } from "lucide-react";
 import { businessConfig } from "../data/businessConfig";
 import { reviews } from "../data/reviewsData";
 
-function StarRow({ rating, max = 5 }: { rating: number; max?: number }) {
+function StarRow({ rating, max = 5, glow = false }: { rating: number; max?: number; glow?: boolean }) {
   return (
     <div className="flex gap-0.5" aria-label={`${rating} étoiles sur ${max}`}>
       {Array.from({ length: max }).map((_, i) => (
         <Star
           key={i}
           size={14}
+          className={i < rating && glow ? "star-glow" : ""}
           style={{
             color: i < rating ? "var(--gold)" : "var(--sand-faint)",
             fill: "currentColor",
@@ -19,6 +20,12 @@ function StarRow({ rating, max = 5 }: { rating: number; max?: number }) {
     </div>
   );
 }
+
+const AVATAR_GRADIENTS = [
+  "linear-gradient(135deg,#F72585,#C4196B)",
+  "linear-gradient(135deg,#7209B7,#4361EE)",
+  "linear-gradient(135deg,#4CC9F0,#4361EE)",
+];
 
 export default function Reviews() {
   return (
@@ -37,21 +44,36 @@ export default function Reviews() {
             Ce que disent les clients
           </h2>
 
-          {/* Overall rating */}
-          <div className="mt-6 inline-flex items-center gap-4 px-6 py-4 rounded-2xl" style={{ background: "var(--card-bg)", border: "1px solid var(--border-gold)" }}>
+          {/* Overall rating badge */}
+          <div
+            className="mt-6 inline-flex items-center gap-4 px-6 py-4 rounded-2xl"
+            style={{
+              background: "var(--card-bg)",
+              border: "1px solid rgba(247,37,133,0.25)",
+              boxShadow: "0 0 30px rgba(247,37,133,0.08)",
+            }}
+          >
             <div>
-              <p className="font-editorial grad-gold" style={{ fontSize: "clamp(2.2rem,4vw,3rem)", lineHeight: 1 }}>
+              <p
+                className="font-editorial grad-gold"
+                style={{ fontSize: "clamp(2.2rem,4vw,3rem)", lineHeight: 1 }}
+              >
                 {businessConfig.rating.score.toFixed(1)}
               </p>
               <p className="font-label text-[0.6rem] tracking-widest uppercase mt-1" style={{ color: "var(--sand-faint)" }}>
                 sur 5
               </p>
             </div>
-            <div className="h-10 w-px" style={{ background: "var(--border-gold)" }} />
+            <div className="h-10 w-px" style={{ background: "rgba(247,37,133,0.25)" }} />
             <div className="text-left">
               <div className="flex gap-0.5 mb-1">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={16} style={{ color: "var(--gold)", fill: "currentColor" }} />
+                  <Star
+                    key={i}
+                    size={16}
+                    className="star-glow"
+                    style={{ color: "var(--gold)", fill: "currentColor" }}
+                  />
                 ))}
               </div>
               <p className="font-body text-xs" style={{ color: "var(--sand-soft)" }}>
@@ -78,8 +100,9 @@ export default function Reviews() {
                 <div
                   className="w-10 h-10 rounded-full flex items-center justify-center font-label font-bold text-sm shrink-0"
                   style={{
-                    background: review.rating >= 4 ? "var(--gold-deep)" : "var(--sand-faint)",
+                    background: AVATAR_GRADIENTS[i % AVATAR_GRADIENTS.length],
                     color: "#fff",
+                    boxShadow: `0 0 14px ${i === 0 ? "rgba(247,37,133,0.35)" : i === 1 ? "rgba(114,9,183,0.35)" : "rgba(76,201,240,0.35)"}`,
                   }}
                 >
                   {review.authorInitials}
@@ -97,7 +120,7 @@ export default function Reviews() {
               </div>
 
               <div className="flex items-center justify-between mb-3">
-                <StarRow rating={review.rating} />
+                <StarRow rating={review.rating} glow={review.rating >= 4} />
                 <span className="font-body text-xs" style={{ color: "var(--sand-faint)" }}>
                   {review.time}
                 </span>

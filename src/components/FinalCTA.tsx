@@ -13,13 +13,20 @@ export default function FinalCTA() {
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
       >
-        {/* Decorative gold glow */}
+        {/* Animated aurora orbs */}
         <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 pointer-events-none"
-          style={{
-            background: "radial-gradient(ellipse, rgba(200,169,110,0.18) 0%, transparent 70%)",
-            filter: "blur(30px)",
-          }}
+          className="aurora-orb aurora-orb-pink"
+          style={{ width: "56%", aspectRatio: "1", bottom: "-22%", left: "-14%" }}
+          aria-hidden="true"
+        />
+        <div
+          className="aurora-orb aurora-orb-blue"
+          style={{ width: "50%", aspectRatio: "1", top: "-22%", right: "-12%" }}
+          aria-hidden="true"
+        />
+        <div
+          className="aurora-orb aurora-orb-purple"
+          style={{ width: "38%", aspectRatio: "1", top: "30%", left: "35%" }}
           aria-hidden="true"
         />
 
@@ -39,7 +46,7 @@ export default function FinalCTA() {
 
           <h2
             id="cta-heading"
-            className="font-editorial text-[var(--sand)]"
+            className="font-editorial grad-gold"
             style={{ fontSize: "clamp(2.2rem,5vw,4.2rem)", lineHeight: 1.02 }}
           >
             Prêt pour votre prochaine coupe&nbsp;?
@@ -59,7 +66,11 @@ export default function FinalCTA() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
-              style={{ background: "rgba(255,255,255,0.08)", color: "var(--sand)", border: "1px solid rgba(200,169,110,0.25)" }}
+              style={{
+                background: "rgba(76,201,240,0.10)",
+                color: "var(--sand)",
+                border: "1px solid rgba(76,201,240,0.30)",
+              }}
             >
               <MapPin size={14} />
               Itinéraire
