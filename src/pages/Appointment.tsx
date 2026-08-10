@@ -254,7 +254,7 @@ export default function Appointment() {
                             type="button"
                             onClick={() => setFiles((p) => p.filter((_, idx) => idx !== i))}
                             className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full flex items-center justify-center"
-                            style={{ background: "rgba(233,30,140,0.75)", color: "#fff" }}
+                            style={{ background: "rgba(13,26,17,0.80)", color: "#fff" }}
                           >
                             <X size={12} />
                           </button>

@@ -2,34 +2,34 @@
 @import "tailwindcss";
 
 :root {
-  /* ── White & Pink palette ── */
-  --void:        #FFFFFF;
-  --surface:     #FFF5F8;
-  --surface-up:  #FFF0F5;
-  --card-bg:     #FFFFFF;
-  --card-hover:  #FFF8FA;
+  /* ── Dark Forest Green palette ── */
+  --void:        #0D1A11;
+  --surface:     #111E15;
+  --surface-up:  #172219;
+  --card-bg:     #1B2820;
+  --card-hover:  #1F2E25;
 
-  /* Primary: Vibrant Pink */
-  --gold:        #E91E8C;
-  --gold-deep:   #C01070;
-  --gold-light:  #FF6BB8;
-  --gold-glow:   rgba(233,30,140,0.16);
+  /* Primary accent: Champagne Gold */
+  --gold:        #C9A96E;
+  --gold-deep:   #A8833A;
+  --gold-light:  #E0C68A;
+  --gold-glow:   rgba(201,169,110,0.16);
 
-  /* Text: dark charcoal */
-  --sand:        #0F0F1A;
-  --sand-soft:   #4A4A60;
-  --sand-faint:  #9A9AB0;
+  /* Text: warm off-white */
+  --sand:        #EFF2EA;
+  --sand-soft:   #8FA898;
+  --sand-faint:  #3D5044;
 
-  /* Secondary: Rose blush */
-  --copper:      #FF6BB8;
-  --copper-deep: #E91E8C;
+  /* Secondary: sage green */
+  --copper:      #7AAB82;
+  --copper-deep: #4E7A58;
 
-  /* Bridge: soft lavender */
-  --purple:      #C044A0;
+  /* Bridge: darker gold */
+  --purple:      #967040;
 
   /* Borders */
-  --border:      rgba(0,0,0,0.08);
-  --border-gold: rgba(233,30,140,0.18);
+  --border:      rgba(255,255,255,0.07);
+  --border-gold: rgba(201,169,110,0.20);
 
   /* Radii */
   --r-sm:    10px;
@@ -38,10 +38,10 @@
   --r-frame: 30px;
 
   /* Shadows */
-  --sh-card:   0 4px 24px rgba(233,30,140,0.08), 0 1px 4px rgba(0,0,0,0.06);
-  --sh-deep:   0 16px 60px rgba(233,30,140,0.12), 0 4px 16px rgba(0,0,0,0.08);
-  --sh-gold:   0 8px 32px rgba(233,30,140,0.35);
-  --sh-copper: 0 8px 28px rgba(255,107,184,0.35);
+  --sh-card:   0 12px 40px rgba(0,0,0,0.55);
+  --sh-deep:   0 30px 80px rgba(0,0,0,0.70);
+  --sh-gold:   0 8px 32px rgba(201,169,110,0.32);
+  --sh-copper: 0 10px 26px rgba(122,171,130,0.28);
 
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -77,11 +77,11 @@
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--surface); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--gold-deep), var(--purple), var(--copper));
+  background: linear-gradient(180deg, var(--gold-deep), var(--copper-deep), var(--gold));
   border-radius: 999px;
 }
 
-::selection { background: var(--gold); color: #fff; }
+::selection { background: var(--gold-deep); color: #fff; }
 *:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 /* ── Typography helpers ── */
@@ -99,17 +99,17 @@
   color: var(--gold);
 }
 
-/* Pink gradient headline */
+/* Gold gradient headline */
 .grad-gold {
-  background: linear-gradient(135deg, #E91E8C 0%, #C044A0 50%, #FF6BB8 100%);
+  background: linear-gradient(135deg, #E0C68A 0%, #C9A96E 45%, #A8833A 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Rose gradient */
+/* Sage gradient */
 .grad-copper {
-  background: linear-gradient(135deg, #FF6BB8 0%, #E91E8C 100%);
+  background: linear-gradient(135deg, #7AAB82 0%, #4E7A58 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -122,23 +122,23 @@
   border-radius: var(--r-frame);
   overflow: hidden;
   background:
-    radial-gradient(ellipse 55% 45% at 25% 30%, rgba(233,30,140,0.10) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 45% at 80% 70%, rgba(255,107,184,0.08) 0%, transparent 58%),
-    radial-gradient(ellipse 38% 38% at 55% 55%, rgba(192,68,160,0.07) 0%, transparent 55%),
-    linear-gradient(180deg, #FFF0F5 0%, #FFFFFF 100%);
-  border: 1px solid rgba(233,30,140,0.14);
-  box-shadow: 0 0 0 1px rgba(233,30,140,0.04) inset, var(--sh-deep);
+    radial-gradient(ellipse 55% 45% at 25% 30%, rgba(201,169,110,0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 45% at 80% 70%, rgba(122,171,130,0.07) 0%, transparent 58%),
+    radial-gradient(ellipse 38% 38% at 55% 55%, rgba(150,112,64,0.06) 0%, transparent 55%),
+    linear-gradient(180deg, #131F17 0%, #0D1A11 100%);
+  border: 1px solid rgba(201,169,110,0.14);
+  box-shadow: 0 0 0 1px rgba(201,169,110,0.04) inset, var(--sh-deep);
 }
 
-/* Pink light pillars */
+/* Gold light pillars */
 .hero-pillars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .hero-pillars span {
   position: absolute; top: 0; bottom: 0; width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(233,30,140,0.12), rgba(255,107,184,0.06), transparent);
+  background: linear-gradient(180deg, transparent, rgba(201,169,110,0.10), rgba(122,171,130,0.05), transparent);
 }
 .hero-shell::before {
   content: ""; position: absolute; top: 30%; left: -10%; right: -10%; height: 6px;
-  background: linear-gradient(90deg, transparent, rgba(233,30,140,0.16), rgba(192,68,160,0.12), rgba(255,107,184,0.10), transparent);
+  background: linear-gradient(90deg, transparent, rgba(201,169,110,0.18), rgba(150,112,64,0.12), rgba(122,171,130,0.08), transparent);
   filter: blur(14px); pointer-events: none;
 }
 
@@ -154,7 +154,7 @@
   overflow: hidden;
 }
 
-/* ─────────── Aurora floating orbs ─────────── */
+/* ─────────── Floating orbs ─────────── */
 .aurora-orb {
   position: absolute;
   border-radius: 50%;
@@ -162,15 +162,15 @@
   filter: blur(90px);
 }
 .aurora-orb-pink {
-  background: radial-gradient(circle, rgba(233,30,140,0.28) 0%, rgba(192,68,160,0.10) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(201,169,110,0.25) 0%, rgba(150,112,64,0.10) 50%, transparent 70%);
   animation: orbFloat1 14s ease-in-out infinite;
 }
 .aurora-orb-blue {
-  background: radial-gradient(circle, rgba(255,107,184,0.22) 0%, rgba(233,30,140,0.08) 50%, transparent 70%);
+  background: radial-gradient(circle, rgba(122,171,130,0.18) 0%, rgba(78,122,88,0.08) 50%, transparent 70%);
   animation: orbFloat2 18s ease-in-out infinite;
 }
 .aurora-orb-purple {
-  background: radial-gradient(circle, rgba(192,68,160,0.16) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(150,112,64,0.14) 0%, transparent 65%);
   animation: orbFloat3 22s ease-in-out infinite;
 }
 
@@ -195,16 +195,16 @@
   padding: 0.5rem 0.95rem;
   min-height: 44px;
   border-radius: 999px;
-  background: rgba(233,30,140,0.06);
+  background: rgba(201,169,110,0.07);
   backdrop-filter: blur(18px) saturate(120%);
   -webkit-backdrop-filter: blur(18px) saturate(120%);
-  border: 1px solid rgba(233,30,140,0.18);
-  box-shadow: 0 2px 12px rgba(233,30,140,0.08);
+  border: 1px solid rgba(201,169,110,0.20);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.30);
   font-size: 0.78rem; font-weight: 500; color: var(--sand);
   text-decoration: none;
   transition: transform .25s, color .25s, border-color .25s, box-shadow .25s;
 }
-.chip:hover { transform: translateY(-1px); color: var(--gold); border-color: var(--gold); box-shadow: var(--sh-gold); }
+.chip:hover { transform: translateY(-1px); color: var(--gold-light); border-color: var(--gold); box-shadow: var(--sh-gold); }
 
 /* ─────────── Buttons ─────────── */
 .btn {
@@ -219,10 +219,10 @@
 .btn:hover  { transform: translateY(-2px); }
 .btn:active { transform: translateY(0) scale(0.98); }
 
-/* Pink CTA — with shimmer sweep */
+/* Gold CTA — with shimmer sweep */
 .btn-gold {
-  background: linear-gradient(135deg, #E91E8C 0%, #C01070 100%);
-  color: #fff;
+  background: linear-gradient(135deg, #C9A96E 0%, #A8833A 100%);
+  color: #0D1A11;
   box-shadow: var(--sh-gold);
   position: relative;
   overflow: hidden;
@@ -232,45 +232,45 @@
   position: absolute;
   top: 0; left: -100%;
   width: 60%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
   animation: shimmerSweep 3.5s ease-in-out infinite;
   border-radius: inherit;
   pointer-events: none;
 }
 .btn-gold:hover {
-  background: linear-gradient(135deg, #FF4DAD 0%, #E91E8C 100%);
-  box-shadow: 0 12px 40px rgba(233,30,140,0.50);
+  background: linear-gradient(135deg, #E0C68A 0%, #C9A96E 100%);
+  box-shadow: 0 12px 40px rgba(201,169,110,0.45);
 }
 @keyframes shimmerSweep {
   0%      { left: -100%; }
   55%, 100% { left: 160%; }
 }
 
-/* Rose secondary */
+/* Sage secondary */
 .btn-copper {
-  background: linear-gradient(135deg, #FF6BB8 0%, #E91E8C 100%);
+  background: linear-gradient(135deg, #7AAB82 0%, #4E7A58 100%);
   color: #fff;
   box-shadow: var(--sh-copper);
 }
-.btn-copper:hover { box-shadow: 0 12px 40px rgba(255,107,184,0.45); }
+.btn-copper:hover { box-shadow: 0 12px 40px rgba(122,171,130,0.40); }
 
 .btn-outline {
   background: transparent;
   color: var(--sand);
-  border-color: rgba(233,30,140,0.30);
+  border-color: rgba(201,169,110,0.32);
 }
 .btn-outline:hover {
-  background: rgba(233,30,140,0.07);
+  background: rgba(201,169,110,0.08);
   border-color: var(--gold);
-  box-shadow: 0 0 20px rgba(233,30,140,0.12);
+  box-shadow: 0 0 20px rgba(201,169,110,0.15);
 }
 
 .btn-ghost {
-  background: rgba(0,0,0,0.05);
+  background: rgba(255,255,255,0.07);
   color: var(--sand);
   border-color: var(--border);
 }
-.btn-ghost:hover { background: rgba(0,0,0,0.08); }
+.btn-ghost:hover { background: rgba(255,255,255,0.12); }
 
 /* ─────────── Cards ─────────── */
 .card {
@@ -283,8 +283,8 @@
 }
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: var(--sh-deep), 0 0 0 1px rgba(233,30,140,0.12), 0 0 40px rgba(233,30,140,0.06);
-  border-color: rgba(233,30,140,0.25);
+  box-shadow: var(--sh-deep), 0 0 0 1px rgba(201,169,110,0.14), 0 0 40px rgba(201,169,110,0.07);
+  border-color: rgba(201,169,110,0.28);
 }
 
 /* Media wrapper */
@@ -301,15 +301,15 @@
 .media:hover img { transform: scale(1.05); }
 .media.no-zoom img, .media.no-zoom:hover img { transform: none; transition: none; }
 
-/* Light panel (final CTA) */
+/* Dark green panel (final CTA) */
 .panel-dark {
   border-radius: var(--r-frame);
   background:
-    radial-gradient(ellipse 65% 55% at 15% 85%, rgba(233,30,140,0.12) 0%, transparent 58%),
-    radial-gradient(ellipse 55% 50% at 85% 15%, rgba(255,107,184,0.10) 0%, transparent 55%),
-    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(192,68,160,0.07) 0%, transparent 52%),
-    linear-gradient(160deg, #FFF0F5 0%, #FFFFFF 55%, #FFF5F8 100%);
-  border: 1px solid rgba(233,30,140,0.18);
+    radial-gradient(ellipse 65% 55% at 15% 85%, rgba(201,169,110,0.10) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 50% at 85% 15%, rgba(122,171,130,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(150,112,64,0.06) 0%, transparent 52%),
+    linear-gradient(160deg, #192318 0%, #131F17 55%, #0D1A11 100%);
+  border: 1px solid rgba(201,169,110,0.18);
   box-shadow: var(--sh-deep);
   color: var(--sand);
 }
@@ -322,22 +322,22 @@
   border-radius: 18px;
   overflow: hidden;
   background: var(--surface-up);
-  box-shadow: 0 12px 40px rgba(233,30,140,0.16), 0 0 0 1px rgba(233,30,140,0.18), 0 2px 8px rgba(0,0,0,0.08);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,169,110,0.20), 0 0 24px rgba(201,169,110,0.08);
 }
-.fan-petal img { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
+.fan-petal img { width: 100%; height: 100%; object-fit: cover; opacity: .90; }
 .fan-core {
   position: relative; z-index: 5;
   border-radius: 50%;
-  background: linear-gradient(160deg, #FFFFFF 0%, #FFF0F5 100%);
+  background: linear-gradient(160deg, #1D2920 0%, #111E15 100%);
   display: grid; place-items: center; text-align: center;
-  box-shadow: 0 0 0 2px var(--gold-deep), 0 0 0 12px rgba(233,30,140,0.08), var(--sh-deep);
+  box-shadow: 0 0 0 2px var(--gold-deep), 0 0 0 12px rgba(201,169,110,0.07), var(--sh-deep);
 }
 
-/* Pink aura glow */
+/* Gold aura glow */
 .aura {
   position: absolute; border-radius: 50%; pointer-events: none;
   filter: blur(70px);
-  background: radial-gradient(circle, rgba(233,30,140,0.22) 0%, rgba(192,68,160,0.08) 40%, transparent 68%);
+  background: radial-gradient(circle, rgba(201,169,110,0.22) 0%, rgba(150,112,64,0.08) 40%, transparent 68%);
   animation: pulseAura 7s ease-in-out infinite;
 }
 
@@ -354,9 +354,9 @@
 .ring-orbit  { position: absolute; inset: 0; transform-origin: center; animation: orbitCW 30s linear infinite; }
 .ring-label  { transform-origin: center; animation: orbitCCW 30s linear infinite; }
 
-/* White glass mobile bar */
+/* Dark green glass mobile bar */
 .glass {
-  background: rgba(255,255,255,0.88);
+  background: rgba(13,26,17,0.88);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
 }
@@ -364,10 +364,10 @@
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Pink divider line */
+/* Gold divider line */
 .gold-line {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-deep), var(--purple), var(--copper), transparent);
+  background: linear-gradient(90deg, transparent, var(--gold-deep), var(--gold), var(--copper), transparent);
 }
 
 /* Star rating */
@@ -377,7 +377,7 @@
 /* Section separator */
 .section-sep {
   width: 48px; height: 2px;
-  background: linear-gradient(90deg, var(--gold), var(--purple), var(--copper));
+  background: linear-gradient(90deg, var(--gold), var(--copper), var(--gold-deep));
   border-radius: 999px;
 }
 
@@ -413,8 +413,8 @@
 }
 .svc-card:hover {
   transform: translateY(-6px);
-  box-shadow: var(--sh-deep), 0 0 50px rgba(233,30,140,0.10);
-  border-color: rgba(233,30,140,0.30);
+  box-shadow: var(--sh-deep), 0 0 50px rgba(201,169,110,0.10);
+  border-color: rgba(201,169,110,0.32);
 }
 .svc-img-wrap {
   position: relative;
@@ -432,7 +432,7 @@
     180deg,
     transparent 30%,
     rgba(0,0,0,0.42) 65%,
-    rgba(0,0,0,0.80) 100%
+    rgba(0,0,0,0.82) 100%
   );
 }
 .svc-img-label {
@@ -443,8 +443,8 @@
 
 /* ─────────── Pulsing star glow ─────────── */
 @keyframes starPulse {
-  0%, 100% { filter: drop-shadow(0 0 3px rgba(233,30,140,0.55)); }
-  50%       { filter: drop-shadow(0 0 9px rgba(233,30,140,0.95)); }
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(201,169,110,0.55)); }
+  50%       { filter: drop-shadow(0 0 9px rgba(201,169,110,0.95)); }
 }
 .star-glow { animation: starPulse 2.2s ease-in-out infinite; }
 
@@ -452,7 +452,7 @@
 .diagonal-sep {
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), var(--purple), var(--copper), transparent);
+  background: linear-gradient(90deg, transparent, var(--gold), var(--copper), var(--gold-deep), transparent);
   opacity: 0.35;
 }
 

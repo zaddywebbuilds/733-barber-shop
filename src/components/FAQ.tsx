@@ -34,7 +34,7 @@ export default function FAQ() {
           >
             <div
               className="media rounded-[var(--r-lg)]"
-              style={{ aspectRatio: "3/4", border: "1px solid rgba(233,30,140,0.18)" }}
+              style={{ aspectRatio: "3/4", border: "1px solid rgba(201,169,110,0.18)" }}
             >
               <img
                 src={sectionPhotos.faq1}
@@ -45,7 +45,7 @@ export default function FAQ() {
               <div
                 className="absolute inset-0 rounded-[var(--r-lg)]"
                 style={{
-                  background: "linear-gradient(135deg, rgba(233,30,140,0.08) 0%, transparent 55%)",
+                  background: "linear-gradient(135deg, rgba(201,169,110,0.08) 0%, transparent 55%)",
                   pointerEvents: "none",
                 }}
                 aria-hidden="true"
@@ -53,7 +53,7 @@ export default function FAQ() {
             </div>
             <div
               className="media rounded-[var(--r-lg)]"
-              style={{ aspectRatio: "4/3", border: "1px solid rgba(192,68,160,0.15)" }}
+              style={{ aspectRatio: "4/3", border: "1px solid rgba(122,171,130,0.15)" }}
             >
               <img
                 src={sectionPhotos.faq2}
@@ -64,7 +64,7 @@ export default function FAQ() {
               <div
                 className="absolute inset-0 rounded-[var(--r-lg)]"
                 style={{
-                  background: "linear-gradient(135deg, transparent 45%, rgba(192,68,160,0.08) 100%)",
+                  background: "linear-gradient(135deg, transparent 45%, rgba(122,171,130,0.08) 100%)",
                   pointerEvents: "none",
                 }}
                 aria-hidden="true"
@@ -96,9 +96,9 @@ export default function FAQ() {
                     <span
                       className="shrink-0 grid place-items-center w-7 h-7 rounded-full"
                       style={{
-                        background: isOpen ? "rgba(233,30,140,0.18)" : "rgba(233,30,140,0.10)",
+                        background: isOpen ? "rgba(201,169,110,0.18)" : "rgba(201,169,110,0.10)",
                         color: "var(--gold)",
-                        border: `1px solid ${isOpen ? "rgba(233,30,140,0.35)" : "transparent"}`,
+                        border: `1px solid ${isOpen ? "rgba(201,169,110,0.35)" : "transparent"}`,
                         transition: "all 0.25s",
                       }}
                       aria-hidden="true"

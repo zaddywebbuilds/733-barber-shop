@@ -38,12 +38,12 @@ export default function Navbar() {
         className="absolute top-0 left-0 right-0 z-50 px-5 md:px-10 pt-6 transition-all duration-300"
         style={scrolled ? {
           position: "fixed",
-          background: "rgba(255,255,255,0.92)",
+          background: "rgba(13,26,17,0.92)",
           backdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(233,30,140,0.12)",
+          borderBottom: "1px solid rgba(201,169,110,0.14)",
           paddingTop: "1rem",
           paddingBottom: "1rem",
-          boxShadow: "0 2px 20px rgba(233,30,140,0.08)",
+          boxShadow: "0 4px 24px rgba(0,0,0,0.40)",
         } : {}}
       >
         <div className="max-w-screen-2xl mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-4">
@@ -102,7 +102,7 @@ export default function Navbar() {
           <motion.div
             className="fixed inset-0 z-[120] flex flex-col"
             style={{
-              background: "linear-gradient(170deg,#FFF0F5 0%,#FFFFFF 60%,#FFF5F8 100%)",
+              background: "linear-gradient(170deg,#192318 0%,#111E15 60%,#0D1A11 100%)",
               borderRight: "none",
             }}
             initial={{ opacity: 0 }}
@@ -136,7 +136,7 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.06 * i, duration: 0.4 }}
-                    className="border-b border-[rgba(233,30,140,0.10)]"
+                    className="border-b border-[rgba(201,169,110,0.12)]"
                   >
                     <NavLink
                       to={link.to}

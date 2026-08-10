@@ -42,7 +42,7 @@ export default function MobileActionBar() {
           </a>
         )}
       </div>
-      <div className="h-safe-area-inset-bottom" style={{ background: "rgba(255,255,255,0.95)" }} />
+      <div className="h-safe-area-inset-bottom" style={{ background: "rgba(13,26,17,0.95)" }} />
     </div>
   );
 }
