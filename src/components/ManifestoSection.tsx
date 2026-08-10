@@ -33,7 +33,7 @@ const marqueeItems = [
 
 export default function ManifestoSection() {
   return (
-    <section className="py-14 md:py-20" aria-labelledby="manifesto-heading">
+    <section className="py-10 md:py-14" aria-labelledby="manifesto-heading">
       <div className="max-w-screen-2xl mx-auto px-6 md:px-12">
         {/* Header */}
         <motion.div
@@ -63,8 +63,8 @@ export default function ManifestoSection() {
                 key={t}
                 className="chip font-label tracking-wider text-xs"
                 style={{
-                  borderColor: i % 2 === 0 ? "rgba(201,169,110,0.25)" : "rgba(122,171,130,0.22)",
-                  background: i % 2 === 0 ? "rgba(201,169,110,0.07)" : "rgba(122,171,130,0.06)",
+                  borderColor: i % 2 === 0 ? "rgba(0,191,165,0.25)" : "rgba(201,169,110,0.22)",
+                  background: i % 2 === 0 ? "rgba(0,191,165,0.07)" : "rgba(201,169,110,0.06)",
                 }}
               >
                 {t}
@@ -74,11 +74,11 @@ export default function ManifestoSection() {
         </motion.div>
 
         {/* 3-panel grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 overflow-hidden rounded-[var(--r-lg)]">
           {panels.map((panel, i) => (
             <motion.article
               key={panel.title}
-              className="card flex flex-col"
+              className="flex flex-col"
               initial={{ opacity: 0, y: 34 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -98,10 +98,10 @@ export default function ManifestoSection() {
                   style={{
                     background:
                       i === 0
-                        ? "linear-gradient(180deg,transparent 45%,rgba(201,169,110,0.12) 72%,rgba(0,0,0,0.88) 100%)"
+                        ? "linear-gradient(180deg,transparent 45%,rgba(0,191,165,0.12) 72%,rgba(0,0,0,0.88) 100%)"
                         : i === 1
-                        ? "linear-gradient(180deg,transparent 45%,rgba(122,171,130,0.12) 72%,rgba(0,0,0,0.88) 100%)"
-                        : "linear-gradient(180deg,transparent 45%,rgba(201,169,110,0.10) 72%,rgba(0,0,0,0.88) 100%)",
+                        ? "linear-gradient(180deg,transparent 45%,rgba(201,169,110,0.12) 72%,rgba(0,0,0,0.88) 100%)"
+                        : "linear-gradient(180deg,transparent 45%,rgba(0,191,165,0.10) 72%,rgba(0,0,0,0.88) 100%)",
                   }}
                 >
                   <div>

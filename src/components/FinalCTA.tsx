@@ -67,9 +67,9 @@ export default function FinalCTA() {
               rel="noopener noreferrer"
               className="btn"
               style={{
-                background: "rgba(201,169,110,0.08)",
+                background: "rgba(0,191,165,0.08)",
                 color: "var(--sand)",
-                border: "1px solid rgba(201,169,110,0.28)",
+                border: "1px solid rgba(0,191,165,0.28)",
               }}
             >
               <MapPin size={14} />

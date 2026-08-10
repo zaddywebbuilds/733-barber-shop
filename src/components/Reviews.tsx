@@ -22,9 +22,9 @@ function StarRow({ rating, max = 5, glow = false }: { rating: number; max?: numb
 }
 
 const AVATAR_GRADIENTS = [
+  "linear-gradient(135deg,#00BFA5,#009B8E)",
   "linear-gradient(135deg,#C9A96E,#A8833A)",
-  "linear-gradient(135deg,#7AAB82,#4E7A58)",
-  "linear-gradient(135deg,#E0C68A,#C9A96E)",
+  "linear-gradient(135deg,#4DD0C4,#00BFA5)",
 ];
 
 export default function Reviews() {
@@ -49,8 +49,8 @@ export default function Reviews() {
             className="mt-6 inline-flex items-center gap-4 px-6 py-4 rounded-2xl"
             style={{
               background: "var(--card-bg)",
-              border: "1px solid rgba(201,169,110,0.25)",
-              boxShadow: "0 0 30px rgba(201,169,110,0.08)",
+              border: "1px solid rgba(0,191,165,0.25)",
+              boxShadow: "0 0 30px rgba(0,191,165,0.08)",
             }}
           >
             <div>
@@ -64,7 +64,7 @@ export default function Reviews() {
                 sur 5
               </p>
             </div>
-            <div className="h-10 w-px" style={{ background: "rgba(201,169,110,0.25)" }} />
+            <div className="h-10 w-px" style={{ background: "rgba(0,191,165,0.25)" }} />
             <div className="text-left">
               <div className="flex gap-0.5 mb-1">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -102,7 +102,7 @@ export default function Reviews() {
                   style={{
                     background: AVATAR_GRADIENTS[i % AVATAR_GRADIENTS.length],
                     color: "#fff",
-                    boxShadow: `0 0 14px ${i === 0 ? "rgba(201,169,110,0.35)" : i === 1 ? "rgba(122,171,130,0.35)" : "rgba(224,198,138,0.35)"}`,
+                    boxShadow: `0 0 14px ${i === 0 ? "rgba(0,191,165,0.35)" : i === 1 ? "rgba(201,169,110,0.35)" : "rgba(77,208,196,0.35)"}`,
                   }}
                 >
                   {review.authorInitials}

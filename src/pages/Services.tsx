@@ -74,12 +74,12 @@ export default function Services() {
                             className="font-editorial shrink-0 ml-3"
                             style={{
                               fontSize: "clamp(1.4rem,2.2vw,1.7rem)",
-                              background: "linear-gradient(135deg,#E0C68A,#C9A96E,#A8833A)",
+                              background: "linear-gradient(135deg,#4DD0C4,#00BFA5,#009B8E)",
                               WebkitBackgroundClip: "text",
                               WebkitTextFillColor: "transparent",
                               backgroundClip: "text",
                               textShadow: "none",
-                              filter: "drop-shadow(0 0 12px rgba(201,169,110,0.5))",
+                              filter: "drop-shadow(0 0 12px rgba(0,191,165,0.5))",
                             }}
                           >
                             {service.price}€
@@ -108,8 +108,8 @@ export default function Services() {
               className="rounded-2xl p-6 md:p-8 mb-16"
               style={{
                 background: "var(--card-bg)",
-                border: "1px solid rgba(201,169,110,0.22)",
-                boxShadow: "0 0 30px rgba(201,169,110,0.06)",
+                border: "1px solid rgba(0,191,165,0.22)",
+                boxShadow: "0 0 30px rgba(0,191,165,0.06)",
               }}
             >
               <p className="eyebrow mb-2">Tarifs</p>

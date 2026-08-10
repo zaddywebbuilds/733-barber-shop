@@ -23,10 +23,10 @@ export default function Loader({ onComplete }: LoaderProps) {
           className="fixed inset-0 z-[300] grid place-items-center"
           style={{
             background:
-              "radial-gradient(ellipse 65% 55% at 30% 30%, rgba(201,169,110,0.10) 0%, transparent 55%), " +
-              "radial-gradient(ellipse 55% 50% at 75% 70%, rgba(122,171,130,0.07) 0%, transparent 55%), " +
-              "radial-gradient(ellipse 40% 40% at 55% 45%, rgba(150,112,64,0.06) 0%, transparent 52%), " +
-              "linear-gradient(170deg, #192318 0%, #0D1A11 100%)",
+              "radial-gradient(ellipse 65% 55% at 30% 30%, rgba(0,191,165,0.10) 0%, transparent 55%), " +
+              "radial-gradient(ellipse 55% 50% at 75% 70%, rgba(201,169,110,0.07) 0%, transparent 55%), " +
+              "radial-gradient(ellipse 40% 40% at 55% 45%, rgba(0,137,123,0.06) 0%, transparent 52%), " +
+              "linear-gradient(170deg, #143038 0%, #0A1E22 100%)",
           }}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
